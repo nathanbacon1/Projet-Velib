@@ -45,4 +45,4 @@ cd code
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 velib.ipynb
 ```
 
-Durée d'exécution : environ 30 à 60 minutes. Les figures sont écrites dans `figures/`.
+Durée d'exécution : environ 30 minutes. Les figures sont écrites dans `figures/`.
