@@ -9,21 +9,40 @@ Auteurs : Nathan Bacon et Daigo Tellier
 
 git clone https://github.com/nathanbacon1/Projet-Velib.git
 cd Projet-Velib
-python -m venv .venv
-source .venv/bin/activate            
-# Windows : .venv\Scripts\activate
-pip install -r requirements.txt
+## Reproduction
+### Linux / macOS
 
-# Récupérer les données 
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirement.txt
+
 mkdir -p data
 curl -L -o data/velib-2026-10-08.csv.gz https://docs.ambroise.cloud/velib/velib-2026-10-08.csv.gz
 
-# Vérifier l'empreinte md5 02ab1e3fdac10579e4ce93d1540a5dc7
-md5sum data/velib-2026-10-08.csv.gz  
-# macOS : md5 data/velib-2026-10-08.csv.gz
-# Windows : certutil -hashfile data\velib-2026-10-08.csv.gz MD5
+# Vérifier l'empreinte md5 : 02ab1e3fdac10579e4ce93d1540a5dc7
+md5sum data/velib-2026-10-08.csv.gz      # macOS : md5 data/velib-2026-10-08.csv.gz
 
-# Executer le notebook
 cd code
-jupyter nbconvert --to notebook --execute --inplace \
-  --ExecutePreprocessor.timeout=-1 velib.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 velib.ipynb
+```
+
+### Windows (PowerShell)
+
+```powershell
+python -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+mkdir data
+Invoke-WebRequest -Uri "https://docs.ambroise.cloud/velib/velib-2026-10-08.csv.gz" -OutFile "data\velib-2026-10-08.csv.gz"
+
+# Vérifier l'empreinte md5 : 02ab1e3fdac10579e4ce93d1540a5dc7 (affichée en majuscules)
+certutil -hashfile data\velib-2026-10-08.csv.gz MD5
+
+cd code
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 velib.ipynb
+```
+
+Durée d'exécution : environ 30 à 60 minutes. Les figures sont écrites dans `figures/`.
