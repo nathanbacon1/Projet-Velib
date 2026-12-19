@@ -7,8 +7,8 @@ Auteurs : Nathan Bacon et Daigo Tellier
 
 
 
-git clone https://github.com/VOTRE-COMPTE/VOTRE-DEPOT.git
-cd VOTRE-DEPOT
+git clone https://github.com/nathanbacon1/Projet-Velib.git
+cd Projet-Velib
 python -m venv .venv
 source .venv/bin/activate            
 # Windows : .venv\Scripts\activate
